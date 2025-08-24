@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghar Baithe Smart Earning</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{background:linear-gradient(135deg,#e0f7ff,#ffffff);color:#333;overflow-x:hidden;}
+a{text-decoration:none;}
+h1,h2,h3{font-weight:700;}
+
+/* Hero */
+.hero{padding:60px 20px;text-align:center;background:linear-gradient(135deg,#4facfe,#00f2fe);color:#fff;position:relative;overflow:hidden;}
+.hero h1{font-size:2.5rem;margin-bottom:15px;}
+.hero p{font-size:1.2rem;margin-bottom:25px;}
+.cta-btn{background:#ff6b6b;color:#fff;padding:12px 25px;font-size:1.2rem;border-radius:50px;font-weight:bold;transition:0.3s;display:inline-block;margin-top:15px;}
+.cta-btn:hover{background:#ff4757;}
+.story-card{background:rgba(255,255,255,0.1);padding:15px;border-radius:20px;margin:20px auto;width:300px;backdrop-filter:blur(5px);}
+
+/* Live Ticker */
+.ticker{background:#4facfe;color:#fff;text-align:center;padding:15px;font-size:1rem;font-weight:bold;overflow:hidden;white-space:nowrap;}
+.ticker span{display:inline-block;animation:scroll 15s linear infinite;}
+@keyframes scroll{0%{transform:translateX(100%);}100%{transform:translateX(-100%);}}
+
+/* Simulator & Tasks */
+.simulator, .tasks, .referral, .leaderboard{background:#fff;border-radius:20px;padding:25px;margin:30px auto;text-align:center;max-width:400px;box-shadow:0 5px 20px rgba(0,0,0,0.1);}
+.simulator input, .referral input{padding:10px 15px;width:80%;border-radius:50px;border:1px solid #ccc;margin-bottom:15px;font-size:1rem;}
+.simulator button, .tasks button, .referral button{padding:10px 20px;border:none;border-radius:50px;background:#00b894;color:#fff;font-weight:bold;cursor:pointer;transition:0.3s;margin-top:10px;}
+.simulator button:hover, .tasks button:hover, .referral button:hover{background:#019874;}
+.task-list button{display:block;margin:10px auto;padding:10px 20px;width:80%;border-radius:50px;background:#4facfe;color:#fff;font-weight:bold;transition:0.3s;position:relative;}
+.task-list button:hover{background:#00aaff;}
+.result, .points-display{margin-top:15px;font-size:1.2rem;color:#ff6b6b;font-weight:bold;position:relative;}
+
+/* Floating Points & Coins Animation */
+.floating-point{position:absolute;font-weight:bold;color:#ff6b6b;font-size:1.2rem;animation:floating 1s ease-out forwards;}
+.coin{position:absolute;font-size:20px;color:#f1c40f;animation:coinFly 1s ease-out forwards;}
+@keyframes floating{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-50px);}}
+@keyframes coinFly{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-100px) scale(0.5);}}
+
+/* Benefits */
+.benefits{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:50px 20px;}
+.benefit-item{background:rgba(255,255,255,0.8);backdrop-filter:blur(5px);border-radius:20px;padding:25px;width:250px;text-align:center;transition:0.3s;box-shadow:0 5px 20px rgba(0,0,0,0.1);}
+.benefit-item:hover{transform:translateY(-5px);}
+.benefit-item h3{margin-bottom:12px;color:#4facfe;}
+
+/* Steps */
+.steps{padding:50px 20px;text-align:center;}
+.steps h2{margin-bottom:35px;font-size:2rem;color:#4facfe;}
+.step-container{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;}
+.step{background:rgba(255,255,255,0.8);backdrop-filter:blur(5px);border-radius:20px;padding:25px;width:250px;transition:0.3s;box-shadow:0 5px 20px rgba(0,0,0,0.1);}
+.step h3{margin-bottom:12px;color:#00b894;}
+.step.animate{opacity:0;transform:translateY(50px);transition:all 0.8s ease-out;}
+.step.visible{opacity:1;transform:translateY(0);}
+
+/* Testimonials */
+.testimonials{background:linear-gradient(135deg,#e0f7ff,#ffffff);padding:50px 20px;text-align:center;}
+.testimonials h2{margin-bottom:35px;font-size:2rem;color:#4facfe;}
+.testimonial-item{background:rgba(255,255,255,0.9);border-radius:20px;padding:25px;margin:10px auto;max-width:400px;box-shadow:0 5px 20px rgba(0,0,0,0.1);}
+.testimonial-item p{margin-bottom:12px;font-style:italic;}
+.testimonial-item span{font-weight:bold;color:#ff6b6b;}
+
+/* Urgency */
+.urgency{background:#ff6b6b;color:#fff;text-align:center;padding:45px 20px;}
+.urgency h2{margin-bottom:15px;font-size:2rem;}
+
+/* Footer */
+footer{text-align:center;padding:25px 20px;background:#4facfe;color:#fff;}
+
+/* Leaderboard */
+.leaderboard ul{list-style:none;padding:0;}
+.leaderboard li{background:rgba(255,255,255,0.8);margin:8px 0;padding:10px;border-radius:15px;color:#333;font-weight:bold;transition:0.3s;}
+.leaderboard li.highlight{background:#ff6b6b;color:#fff;transform:scale(1.05);}
+
+/* Responsive */
+@media(max-width:768px){.benefits,.step-container{flex-direction:column;align-items:center;}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<h1>Ghar Baithe Smart Earning</h1>
+<p>Ramesh ne apni job ke sath struggle kiya → Fir is method se ₹50k kamaya → Ab free time enjoy karta hai.</p>
+<div class="story-card">“Mujhe ghar baithe reliable income chahiye thi, aur ye method perfect tha!”</div>
+<a href="#simulator" class="cta-btn">Aaj Hi Shuru Karein</a>
+</section>
+
+<div class="ticker">
+<span>Users ne ab tak kamaye ₹12,34,567! | Roz naye users join kar rahe hain! | Join Now aur start earning! </span>
+</div>
+
+<section id="simulator" class="simulator">
+<h2>Earning Calculator</h2>
+<input type="number" id="hours" placeholder="Roz kitne minute kaam karenge?">
+<button onclick="calculateEarning()">Calculate</button>
+<div class="result" id="earningResult"></div>
+</section>
+
+<section class="tasks">
+<h2>Starter Tasks</h2>
+<div class="task-list">
+<button onclick="completeTask(event,'Survey')">Complete Survey (+50 Points)</button>
+<button onclick="completeTask(event,'Watch Video')">Watch Video (+30 Points)</button>
+<button onclick="completeTask(event,'App Install')">Install App (+100 Points)</button>
+</div>
+<div class="points-display" id="pointsDisplay">Your Points: 0</div>
+</section>
+
+<section class="referral">
+<h2>Refer & Earn</h2>
+<p>Apna unique referral link share kare aur har friend se bonus points kamaye!</p>
+<input type="text" id="refLink" readonly>
+<button onclick="copyReferral(event)">Copy Link</button>
+</section>
+
+<section class="leaderboard">
+<h2>Leaderboard</h2>
+<ul id="leaderboardList">
+<li>Ramesh - 1200 pts</li>
+<li>Priya - 950 pts</li>
+<li>Ankit - 800 pts</li>
+<li id="userLeaderboard">You - 0 pts</li>
+</ul>
+</section>
+
+<section class="benefits">
+<div class="benefit-item"><h3>Flexible Hours</h3><p>Apne convenience ke hisaab se kaam kare, kabhi bhi aur kahin bhi.</p></div>
+<div class="benefit-item"><h3>Instant Payout</h3><p>Points ko simulated cash ya vouchers me convert karein.</p></div>
+<div class="benefit-item"><h3>Beginner Friendly</h3><p>Koi experience nahi? Simple steps follow karein aur start karein.</p></div>
+</section>
+
+<section class="steps">
+<h2>Kaise Kaam Karta Hai</h2>
+<div class="step-container">
+<div class="step animate"><h3>Step 1: Register Kare</h3><p>Apna account create kare aur earning start karein.</p></div>
+<div class="step animate"><h3>Step 2: Tasks Complete Kare</h3><p>Daily simple tasks complete karke points earn karein.</p></div>
+<div class="step animate"><h3>Step 3: Withdraw Money</h3><p>Points ko cash/vouchers me convert karein aur enjoy karein.</p></div>
+</div>
+</section>
+
+<section class="testimonials">
+<h2>Users Ke Results</h2>
+<div class="testimonial-item"><p>"Maine sirf 1 mahine mein ₹45,000 kamaye!"</p><span>- Ramesh, Delhi</span></div>
+<div class="testimonial-item"><p>"Beginner bhi easily follow kar sakta hai. Safe aur legit!"</p><span>- Priya, Mumbai</span></div>
+<div class="testimonial-item"><p>"Flexible hours aur instant payout mujhe bahut pasand aaya."</p><span>- Ankit, Bangalore</span></div>
+</section>
+
+<section class="urgency">
+<h2>Limited Spots Available!</h2>
+<p>Offer sirf is mahine ke liye valid hai – Aaj hi join karein aur start karein earning!</p>
+<a href="#simulator" class="cta-btn">Join Now</a>
+</section>
+
+<footer>
+&copy; 2025 Ghar Baithe Smart Earning. All rights reserved.
+</footer>
+
+<script>
+// ==== Initialization ====
+let points = parseInt(localStorage.getItem('points')) || 0;
+let streak = parseInt(localStorage.getItem('streak')) || 0;
+
+// Generate unique user ID for referral (localStorage-based)
+let userID = localStorage.getItem('userID');
+if(!userID){
+    userID = 'USER'+Math.floor(Math.random()*1000000);
+    localStorage.setItem('userID',userID);
+}
+
+// Dynamic referral link based on GitHub Pages URL
+const githubBaseURL = window.location.origin + window.location.pathname;
+const refLinkInput = document.getElementById('refLink');
+refLinkInput.value = `${githubBaseURL}?ref=${userID}`;
+
+const pointsDisplay = document.getElementById('pointsDisplay');
+const userLeaderboard = document.getElementById('userLeaderboard');
+pointsDisplay.innerText = `Your Points: ${points}`;
+userLeaderboard.innerText = `You - ${points} pts`;
+
+// ==== Animation Functions ====
+function showFloatingPoint(event,text){
+    const span=document.createElement('span');
+    span.className='floating-point';
+    span.innerText=text;
+    document.body.appendChild(span);
+    const rect=event.target.getBoundingClientRect();
+    span.style.left=rect.left+rect.width/2+'px';
+    span.style.top=rect.top+'px';
+    setTimeout(()=>{span.remove()},1000);
+}
+
+function showFloatingCoins(event,count=5){
+    for(let i=0;i<count;i++){
+        const coin=document.createElement('span');
+        coin.className='coin';
+        coin.innerText='💰';
+        document.body.appendChild(coin);
+        const rect=event.target.getBoundingClientRect();
+        coin.style.left=rect.left + Math.random()*rect.width+'px';
+        coin.style.top=rect.top+'px';
+        setTimeout(()=>{coin.remove()},1000);
+    }
+}
+
+// ==== Task Completion ====
+function completeTask(event,task){
+    let basePoints=0;
+    if(task==='Survey') basePoints=50;
+    if(task==='Watch Video') basePoints=30;
+    if(task==='App Install') basePoints=100;
+
+    streak++;
+    localStorage.setItem('streak',streak);
+
+    let multiplier = 1 + streak*0.1; 
+    if(multiplier>2) multiplier=2;
+    let earned = Math.floor(basePoints * multiplier);
+
+    points+=earned;
+    localStorage.setItem('points',points);
+
+    pointsDisplay.innerText = `Your Points: ${points}`;
+    userLeaderboard.innerText = `You - ${points} pts`;
+
+    showFloatingPoint(event, `+${earned}`);
+    showFloatingCoins(event, Math.min(10, Math.floor(multiplier*5)));
+    userLeaderboard.classList.add('highlight');
+    setTimeout(()=>{userLeaderboard.classList.remove('highlight')},500);
+}
+
+// ==== Referral Copy ====
+function copyReferral(event){
+    refLinkInput.select();
+    refLinkInput.setSelectionRange(0,99999);
+    document.execCommand("copy");
+    alert("Referral link copied!");
+
+    let earned=50;
+    streak++;
+    localStorage.setItem('streak',streak);
+
+    let multiplier = 1 + streak*0.1; 
+    if(multiplier>2) multiplier=2;
+    earned=Math.floor(earned*multiplier);
+
+    points+=earned;
+    localStorage.setItem('points',points);
+    pointsDisplay.innerText=`Your Points: ${points}`;
+    userLeaderboard.innerText=`You - ${points} pts`;
+
+    showFloatingPoint(event, `+${earned}`);
+    showFloatingCoins(event, Math.min(10, Math.floor(multiplier*5)));
+    userLeaderboard.classList.add('highlight');
+    setTimeout(()=>{userLeaderboard.classList.remove('highlight')},500);
+}
+
+// ==== Earning Calculator ====
+function calculateEarning(){
+    let minutes=document.getElementById('hours').value;
+    if(minutes && minutes>0){
+        let target = minutes*100;
+        let current=0;
+        const res = document.getElementById('earningResult');
+        res.innerText = '';
+        const interval = setInterval(()=>{
+            current+=Math.ceil(target/20);
+            if(current>=target){current=target; clearInterval(interval);}
+            res.innerText = `Aap kamaye sakte hai ₹${current} per day!`;
+        },50);
+    }else{
+        document.getElementById('earningResult').innerText="Please enter valid minutes!";
+    }
+}
+
+// ==== Scroll animation for steps ====
+const steps=document.querySelectorAll('.step.animate');
+window.addEventListener('scroll',()=>{
+    steps.forEach(step=>{
+        const rect=step.getBoundingClientRect();
+        if(rect.top<window.innerHeight-100) step.classList.add('visible');
+    });
+});
+</script>
+</body>
+</html>
